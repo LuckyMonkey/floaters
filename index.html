@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en" class="ui2 fl-static">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Floaters</title>
+    <meta name="description" content="See floaters the way you see them: draw them in, tune their trails, tendrils and bubbles, and share the setup as a link." />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#0e0e12" />
+    <meta name="color-scheme" content="light only" />
+    <meta name="darkreader-lock" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230e0e12'/%3E%3Ccircle cx='12' cy='13' r='4' fill='%23cfd4dc' opacity='.75'/%3E%3Ccircle cx='21' cy='20' r='2.5' fill='%23cfd4dc' opacity='.5'/%3E%3C/svg%3E" />
+    <meta name="apple-mobile-web-app-title" content="Floaters" />
+    <script type="module" crossorigin src="./assets/index-D-BzrKg5.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-t205pqgC.css">
+  </head>
+  <body class="fl-body">
+    <div class="layout solo fl-layout">
+      <header class="appbar fl-bar">
+        <div class="appbar-top st-top">
+          <span class="brand st-brand"><b class="fl-name">Floaters</b></span>
+          <span class="st-tag">A simulation of eye floaters</span>
+          <span class="fl-spacer"></span>
+          <div class="me"></div>
+        </div>
+        <nav class="fl-row" aria-label="Floaters tools">
+          <div class="fl-tools" role="radiogroup" aria-label="Tool">
+            <button type="button" data-tool="look" data-tip="Look" data-tip-more="Drag across the view to move your eyes. Shift-drag or right-drag looks in any tool. Key: L"><span aria-hidden="true">👀</span><span class="lbl"> Look</span></button>
+            <button type="button" data-tool="spot" data-tip="Spot" data-tip-more="Click to drop a spot at the brush size, or drag to size it. Key: 1"><span aria-hidden="true">⚫</span><span class="lbl"> Spot</span></button>
+            <button type="button" data-tool="strand" data-tip="Strand" data-tip-more="Drag a line; the strand follows your stroke. Key: 2"><span aria-hidden="true">〰️</span><span class="lbl"> Strand</span></button>
+            <button type="button" data-tool="cloud" data-tip="Cloud" data-tip-more="A soft patch of haze. Click, or drag to size it. Key: 3"><span aria-hidden="true">☁️</span><span class="lbl"> Cloud</span></button>
+            <button type="button" data-tool="web" data-tip="Cobweb" data-tip-more="A web of fine threads. Click, or drag to size it. Key: 4"><span aria-hidden="true">🕸️</span><span class="lbl"> Cobweb</span></button>
+            <button type="button" data-tool="move" data-tip="Move" data-tip-more="Drag any floater, drawn or generated, to where you see it. Key: M"><span aria-hidden="true">✋</span><span class="lbl"> Move</span></button>
+            <button type="button" data-tool="erase" data-tip="Erase" data-tip-more="Click a floater to remove it. Undo brings it back. Key: E"><span aria-hidden="true">🧽</span><span class="lbl"> Erase</span></button>
+          </div>
+          <span class="fl-gap"></span>
+          <button type="button" id="undo-button" data-tip="Undo" data-tip-more="Undo the last drawing, move or erase. Key: Ctrl+Z" disabled><span aria-hidden="true">↩️</span><span class="lbl"> Undo</span></button>
+          <button type="button" id="pause-button" data-tip="Pause" data-tip-more="Freeze the gel so you can study the floaters. Key: Space"><span aria-hidden="true">⏸️</span><span class="lbl"> Pause</span></button>
+          <button type="button" id="copy-button" data-tip="Copy link" data-tip-more="The link holds the whole setup: settings, drawings and moves."><span aria-hidden="true">🔗</span><span class="lbl"> Copy link</span></button>
+          <button type="button" id="dock-button" data-tip="Controls" data-tip-more="Show or hide the controls beside the view. Key: C" aria-pressed="true"><span aria-hidden="true">🎛️</span><span class="lbl"> Controls</span></button>
+          <button type="button" id="full-button" class="fl-act" data-tip="Full screen" data-tip-more="Both eyes, full screen. Esc leaves. Key: F"><span aria-hidden="true">⛶</span><span class="lbl"> Full screen</span></button>
+        </nav>
+      </header>
+
+      <main class="fl-main" id="main">
+        <section class="fl-stage" aria-label="Both eyes">
+          <div id="viewer" class="fl-viewer" tabindex="0" aria-label="Both eyes, side by side. Drag to look around.">
+            <canvas id="floaters-canvas"></canvas>
+            <canvas id="draw-canvas" class="fl-draw" aria-hidden="true"></canvas>
+            <div class="fl-divider" aria-hidden="true"></div>
+            <button type="button" id="exit-full" class="fl-exit" data-tip="Leave full screen" data-tip-more="Key: Esc">✕</button>
+            <div id="compatibility" class="fl-compat" hidden>
+              <strong>This browser can’t draw the view.</strong>
+              <span>Floaters needs WebGL2. Try a current browser with hardware acceleration on.</span>
+            </div>
+          </div>
+          <div class="fl-captions" aria-hidden="true"><span id="left-caption">Left eye</span><span id="right-caption">Right eye</span></div>
+        </section>
+        <aside id="dock" class="fl-dock" aria-label="Controls">
+          <div id="dock-sections"></div>
+          <section class="fl-sec fl-saved" aria-labelledby="saved-h">
+            <h2 id="saved-h"><span aria-hidden="true">💾</span> Saved setups</h2>
+            <form id="save-form" class="fl-save">
+              <input id="save-name" type="text" maxlength="60" placeholder="Name this setup" aria-label="Setup name" autocomplete="off" />
+              <button type="submit" class="btn primary small">Save</button>
+            </form>
+            <ul id="save-list" class="fl-list"></ul>
+            <p class="fl-note" id="save-empty">Nothing saved yet. Saved setups stay in this browser; the link holds everything too, so <b>Copy link</b> works on any device.</p>
+            <div class="fl-row-btns">
+              <button type="button" class="btn small" id="clear-drawn">Clear what I drew</button>
+              <button type="button" class="btn small" id="reset-all">Reset everything</button>
+            </div>
+          </section>
+          <p class="fl-note fl-safety">An educational simulation, not a diagnosis. Sudden new floaters, flashes, or a dark curtain over your vision need an eye doctor today.</p>
+        </aside>
+      </main>
+    </div>
+    <div class="fl-toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
