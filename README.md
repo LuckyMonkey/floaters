@@ -1,6 +1,8 @@
-# Floaters
+# fridge.optic (was Floaters)
 
-A simulation of eye floaters: draw them the way you see them, tune how they drift, and share the setup as a link.
+An atlas of the eye, and a simulation of the floaters you see from inside it: draw them the way you see them (spots,
+threads, clouds, cobwebs and bleeds), tune how they drift, and share the setup as a link. Links made with Floaters
+still open.
 
 **Open it: https://luckymonkey.github.io/floaters/**
 
